@@ -1,0 +1,30 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v3
+
+      - name: Build the application
+        run: |
+          echo "Building the application..."
+          # Мысалы: mvn package немесе npm install
+
+      - name: Run Unit Tests
+        run: |
+          echo "Running unit tests..."
+          # Мысалы: mvn test немесе npm test
+
+      - name: Run Integration Tests
+        run: |
+          echo "Running integration tests..."
+          # Мысалы: mvn verify немесе python integration_tests.py
